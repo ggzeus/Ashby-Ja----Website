@@ -1,0 +1,106 @@
+/* ============================================
+   ASHBY EXPRESS JAÚ — Design Tokens
+   ============================================ */
+
+:root {
+    /* === Colors === */
+    --bg-primary: #0A0A0A;
+    --bg-secondary: #111111;
+    --bg-elevated: #1A1A1A;
+    --bg-surface: #242424;
+
+    --accent-gold: #D4A843;
+    --accent-gold-light: #E8C96A;
+    --accent-gold-dark: #B08A30;
+    --accent-gold-glow: rgba(212, 168, 67, 0.25);
+
+    --accent-red: #B91C1C;
+    --accent-red-light: #DC2626;
+    --accent-red-dark: #991B1B;
+    --accent-red-glow: rgba(185, 28, 28, 0.25);
+
+    --text-primary: #F5F0E8;
+    --text-secondary: #9CA3AF;
+    --text-muted: #6B7280;
+
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-bg-hover: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(212, 168, 67, 0.10);
+    --glass-border-hover: rgba(212, 168, 67, 0.25);
+
+    --success: #22C55E;
+    --warning: #EAB308;
+    --danger: #EF4444;
+
+    /* === Typography === */
+    --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+    --fs-xs: 0.75rem;
+    --fs-sm: 0.875rem;
+    --fs-base: 1rem;
+    --fs-md: 1.125rem;
+    --fs-lg: 1.25rem;
+    --fs-xl: 1.5rem;
+    --fs-2xl: 2rem;
+    --fs-3xl: 2.5rem;
+    --fs-4xl: 3rem;
+    --fs-5xl: 3.5rem;
+    --fs-hero: clamp(2.8rem, 6vw, 5rem);
+
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-semibold: 600;
+    --fw-bold: 700;
+    --fw-extrabold: 800;
+
+    --lh-tight: 1.1;
+    --lh-snug: 1.25;
+    --lh-normal: 1.5;
+    --lh-relaxed: 1.7;
+
+    /* === Spacing === */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    --space-3xl: 64px;
+    --space-4xl: 96px;
+    --space-section: clamp(80px, 10vw, 140px);
+
+    --container-max: 1200px;
+    --container-padding: 24px;
+
+    /* === Borders === */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+
+    /* === Shadows === */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
+    --shadow-gold: 0 4px 30px rgba(212, 168, 67, 0.15);
+    --shadow-red: 0 4px 30px rgba(185, 28, 28, 0.15);
+
+    /* === Transitions === */
+    --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --t-fast: 150ms;
+    --t-normal: 300ms;
+    --t-slow: 500ms;
+    --t-xslow: 800ms;
+
+    /* === Z-Index === */
+    --z-base: 1;
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-navbar: 1000;
+    --z-modal: 1100;
+    --z-whatsapp: 900;
+    --z-preloader: 9999;
+}

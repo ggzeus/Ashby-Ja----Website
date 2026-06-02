@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choperia Ashby Express Jaú — O Melhor Chopp de Jaú</title>
+    <meta name="description" content="Choperia Ashby Express em Jaú/SP. Chopp gelado, porções deliciosas e o melhor ambiente. Confira nosso cardápio, horários e venha nos visitar!">
+    <meta property="og:title" content="Choperia Ashby Express Jaú">
+    <meta property="og:description" content="O melhor chopp de Jaú. Cardápio digital, horários e localização.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍺</text></svg>">
+</head>
+<body>
+<!-- Preloader -->
+<div class="preloader" id="preloader">
+    <div class="preloader-logo text-shimmer">ASHBY</div>
+    <div class="preloader-bar"></div>
+</div>
+
+<!-- Grain Overlay -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+    <div class="container">
+        <a href="#" class="nav-logo text-gold">ASHBY</a>
+        <div class="nav-links" id="navLinks">
+            <a href="#medidores" class="nav-link">Ao Vivo</a>
+            <a href="#cardapio" class="nav-link">Cardápio</a>
+            <a href="#avaliacoes" class="nav-link">Avaliações</a>
+            <a href="#localizacao" class="nav-link">Localização</a>
+            <a href="#historia" class="nav-link">Nossa História</a>
+        </div>
+        <div class="nav-cta">
+            <a href="https://wa.me/5514996942120?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20Choperia%20Ashby%20Express%20Ja%C3%BA%20%F0%9F%8D%BA" target="_blank" class="btn btn-gold btn-sm">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.616l4.556-1.467A11.948 11.948 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.31-.726-5.993-1.957l-.418-.312-2.694.868.882-2.632-.341-.443A9.958 9.958 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                WhatsApp
+            </a>
+        </div>
+        <div class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></div>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="nav-mobile" id="navMobile">
+    <a href="#medidores" class="nav-link">Ao Vivo</a>
+    <a href="#cardapio" class="nav-link">Cardápio</a>
+    <a href="#avaliacoes" class="nav-link">Avaliações</a>
+    <a href="#localizacao" class="nav-link">Localização</a>
+    <a href="#historia" class="nav-link">Nossa História</a>
+    <a href="https://wa.me/5514996942120" target="_blank" class="btn btn-gold">WhatsApp</a>
+</div>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+    <div class="hero-bg">
+        <img src="imgs/imgs-inline/loja-vista-externa.png" alt="Choperia Ashby Express Jaú" id="heroBgImg">
+        <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="badge" id="statusBadge">
+                <span class="live-dot green"></span>
+                Aberto agora
+            </span>
+        </div>
+        <h1 class="hero-title" id="heroTitle">O melhor chopp de Jaú</h1>
+        <p class="hero-subtitle">Tradição cervejeira, porções artesanais e o ambiente perfeito para reunir quem você ama. Venha viver a experiência Ashby.</p>
+        <div class="hero-actions">
+            <a href="#cardapio" class="btn btn-gold">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                Ver Cardápio
+            </a>
+            <a href="#localizacao" class="btn btn-outline">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Como Chegar
+            </a>
+        </div>
+    </div>
+    <div class="hero-scroll" id="heroScroll">
+        <span>Scroll</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+</section>
+
+<!-- Medidores ao Vivo -->
+<section class="section medidores" id="medidores">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Tempo Real</span>
+            <h2>Como estamos <span class="text-gold">agora</span></h2>
+            <p>Acompanhe o movimento e o tempo de espera antes de sair de casa.</p>
+        </div>
+        <div class="meters-grid stagger" id="metersGrid">
+            <div class="meter-card reveal">
+                <div class="meter-icon green"><i class="fas fa-users"></i></div>
+                <div class="meter-info">
+                    <div class="meter-label">Movimento</div>
+                    <div class="meter-value green" id="meterMovimento">Tranquilo</div>
+                    <div class="meter-updated" id="meterMovimentoTime">Atualizado há 30 min</div>
+                </div>
+            </div>
+            <div class="meter-card reveal">
+                <div class="meter-icon yellow"><i class="fas fa-utensils"></i></div>
+                <div class="meter-info">
+                    <div class="meter-label">Espera Porções</div>
+                    <div class="meter-value yellow" id="meterPorcao">~25 min</div>
+                    <div class="meter-updated" id="meterPorcaoTime">Atualizado há 30 min</div>
+                </div>
+            </div>
+            <div class="meter-card reveal">
+                <div class="meter-icon green"><i class="fas fa-beer-mug-empty"></i></div>
+                <div class="meter-info">
+                    <div class="meter-label">Espera Chopp</div>
+                    <div class="meter-value green" id="meterChopp">~5 min</div>
+                    <div class="meter-updated" id="meterChoppTime">Atualizado há 30 min</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- Cardápio Digital -->
+<section class="section cardapio" id="cardapio">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Cardápio Digital</span>
+            <h2>Nossos <span class="text-gold">sabores</span></h2>
+            <p>Do chopp gelado às porções irresistíveis. Explore nosso cardápio completo.</p>
+        </div>
+        <div class="cardapio-tabs reveal">
+            <div class="tabs" id="cardapioTabs">
+                <button class="tab-item active" data-category="chopps"><i class="fas fa-beer-mug-empty"></i> Chopps</button>
+                <button class="tab-item" data-category="porcoes"><i class="fas fa-drumstick-bite"></i> Porções</button>
+                <button class="tab-item" data-category="bebidas"><i class="fas fa-glass-water"></i> Bebidas</button>
+                <button class="tab-item" data-category="combos"><i class="fas fa-star"></i> Combos</button>
+            </div>
+        </div>
+        <div class="cardapio-grid stagger" id="cardapioGrid">
+            <!-- JS populates -->
+        </div>
+    </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- Avaliações -->
+<section class="section avaliacoes" id="avaliacoes">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Avaliações</span>
+            <h2>O que dizem <span class="text-gold">nossos clientes</span></h2>
+        </div>
+        <div class="avaliacoes-summary reveal">
+            <div class="rating-big" id="ratingBig">4.7</div>
+            <div class="rating-info">
+                <div class="rating-stars-big" id="ratingStars"></div>
+                <div class="rating-count">Baseado em avaliações do Google</div>
+            </div>
+        </div>
+    </div>
+    <div class="reviews-track" id="reviewsTrack">
+        <!-- JS populates -->
+    </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- Localização -->
+<section class="section localizacao" id="localizacao">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Visite-nos</span>
+            <h2>Como <span class="text-gold">chegar</span></h2>
+        </div>
+        <div class="localizacao-grid">
+            <div class="loc-info reveal-left">
+                <div class="loc-detail">
+                    <div class="loc-detail-icon">
+                        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <div class="loc-detail-text">
+                        <h4>Endereço</h4>
+                        <p>R. Aristídes Souza Ferraz, 550<br>Jardim Jorge Atalla — Jaú/SP</p>
+                    </div>
+                </div>
+                <div class="loc-detail">
+                    <div class="loc-detail-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div class="loc-detail-text">
+                        <h4>Horários</h4>
+                        <div class="horarios-table">
+                            <div class="horarios-row"><span class="horarios-day">Domingo</span><span class="horarios-time closed">Fechado</span></div>
+                            <div class="horarios-row"><span class="horarios-day">Segunda</span><span class="horarios-time closed">Fechado</span></div>
+                            <div class="horarios-row"><span class="horarios-day">Terça a Quinta</span><span class="horarios-time">18h – 23h</span></div>
+                            <div class="horarios-row"><span class="horarios-day">Sexta e Sábado</span><span class="horarios-time">17h – 23:30h</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="loc-detail">
+                    <div class="loc-detail-icon">
+                        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.11 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                    </div>
+                    <div class="loc-detail-text">
+                        <h4>Contato</h4>
+                        <p>(14) 99694-2120</p>
+                    </div>
+                </div>
+                <div class="loc-actions">
+                    <a href="https://www.google.com/maps/search/?api=1&query=R.+Aristídes+Souza+Ferraz,+550+-+Jardim+Jorge+Atalla,+Jaú+SP" target="_blank" class="btn btn-gold">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Google Maps
+                    </a>
+                    <a href="https://m.uber.com/ul/?action=setPickup&dropoff[latitude]=-22.296&dropoff[longitude]=-48.558&dropoff[nickname]=Choperia%20Ashby%20Express%20Ja%C3%BA" target="_blank" class="btn btn-outline">
+                        Pedir Uber
+                    </a>
+                </div>
+            </div>
+            <div class="loc-map reveal-right">
+                <iframe src="https://maps.google.com/maps?q=R.+Arist%C3%ADdes+Souza+Ferraz,+550+-+Jardim+Jorge+Atalla,+Ja%C3%BA,+SP&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Localização Choperia Ashby"></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- Nossa História -->
+<section class="section historia" id="historia">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Tradição</span>
+            <h2>Nossa <span class="text-gold">história</span></h2>
+            <p>Uma jornada de paixão pela cerveja artesanal.</p>
+        </div>
+        <div class="timeline" id="timeline">
+            <div class="timeline-line" id="timelineLine"></div>
+            <div class="timeline-item reveal-left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1993</div>
+                    <h3>O Nascimento da Ashby</h3>
+                    <p>A Cervejaria Ashby nasce em Amparo/SP como a primeira microcervejaria do Brasil, trazendo a tradição cervejeira europeia com sabor brasileiro.</p>
+                </div>
+                <div style="flex:1"></div>
+            </div>
+            <div class="timeline-item reveal-right">
+                <div class="timeline-dot"></div>
+                <div style="flex:1"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2010</div>
+                    <h3>Expansão Nacional</h3>
+                    <p>A marca se consolida no mercado nacional, conquistando premiações e expandindo sua linha de chopps e cervejas artesanais.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal-left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2020</div>
+                    <h3>Ashby Express chega a Jaú</h3>
+                    <p>Nasce a Choperia Ashby Express em Jaú, levando a experiência autêntica do chopp Ashby para a região com um ambiente acolhedor.</p>
+                </div>
+                <div style="flex:1"></div>
+            </div>
+            <div class="timeline-item reveal-right">
+                <div class="timeline-dot"></div>
+                <div style="flex:1"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">Hoje</div>
+                    <h3>Referência em Jaú</h3>
+                    <p>Hoje somos referência em chopp e gastronomia na cidade, unindo tradição, sabor e momentos inesquecíveis.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer" id="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-brand-name text-gold">ASHBY EXPRESS</div>
+                <p class="footer-brand-desc">Choperia Ashby Express Jaú. Tradição cervejeira com o melhor atendimento da região.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                    <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="#hero">Início</a></li>
+                    <li><a href="#cardapio">Cardápio</a></li>
+                    <li><a href="#avaliacoes">Avaliações</a></li>
+                    <li><a href="#localizacao">Localização</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Horários</h4>
+                <ul>
+                    <li><a href="#localizacao">Ter–Qui: 18h–23h</a></li>
+                    <li><a href="#localizacao">Sex–Sáb: 17h–23:30h</a></li>
+                    <li><a href="#localizacao">Dom–Seg: Fechado</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <ul>
+                    <li><a href="https://wa.me/5514996942120" target="_blank">(14) 99694-2120</a></li>
+                    <li><a href="#localizacao">Jd. Jorge Atalla, Jaú</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Choperia Ashby Express Jaú. Todos os direitos reservados.</span>
+            <span>Beba com moderação.</span>
+        </div>
+    </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/5514996942120?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20Choperia%20Ashby%20Express%20Ja%C3%BA%20%F0%9F%8D%BA" target="_blank" class="whatsapp-float" id="whatsappFloat" aria-label="Fale conosco no WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.616l4.556-1.467A11.948 11.948 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.31-.726-5.993-1.957l-.418-.312-2.694.868.882-2.632-.341-.443A9.958 9.958 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    <span class="whatsapp-tooltip">Fale conosco!</span>
+</a>
+
+<script src="js/animations.js"></script>
+<script type="module" src="js/script.js"></script>
+</body>
+</html>
