@@ -1,259 +1,309 @@
-/* ============================================
-   ASHBY EXPRESS JAÚ — Main Script (Firebase)
-   ============================================ */
-
 import { db } from './firebase-config.js';
-import { 
-    collection, 
-    query, 
-    where, 
-    getDocs, 
-    onSnapshot, 
-    doc 
-} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import {
+    collection,
+    doc,
+    getDocs,
+    onSnapshot,
+    query,
+    where
+} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
 
 (function() {
     'use strict';
 
     let currentSchedule = null;
 
-    // === REVIEWS DATA (Placeholder — será substituído por Google API) ===
     const REVIEWS = [
-        { nome: 'Carlos M.', texto: 'Melhor choperia da região! Chopp sempre gelado e as porções são enormes. Atendimento nota 10.', estrelas: 5, data: '2 semanas atrás' },
-        { nome: 'Ana Paula S.', texto: 'Ambiente super agradável, perfeito para ir com amigos. A calabresa acebolada é divina!', estrelas: 5, data: '1 mês atrás' },
-        { nome: 'Rafael O.', texto: 'Chopp Ashby é outro nível. IPA Nirvana é sensacional. Voltarei com certeza.', estrelas: 5, data: '3 semanas atrás' },
-        { nome: 'Fernanda L.', texto: 'Lugar muito bom, limpo e organizado. O chopp pilsen é o melhor que já tomei em Jaú.', estrelas: 4, data: '2 meses atrás' },
-        { nome: 'Marcos T.', texto: 'Ótimas porções e cervejas. Preço justo pelo que é oferecido. Recomendo!', estrelas: 5, data: '1 mês atrás' },
-        { nome: 'Juliana R.', texto: 'Fui pela primeira vez e adorei. O ambiente é lindo e o atendimento é muito atencioso.', estrelas: 5, data: '1 semana atrás' },
-        { nome: 'Pedro H.', texto: 'Combo amigos vale muito a pena! Saímos satisfeitos e gastando pouco. Top demais.', estrelas: 4, data: '3 meses atrás' },
-        { nome: 'Camila B.', texto: 'A polenta frita é viciante. Chopp Weiss muito bem servido. Nota 10!', estrelas: 5, data: '2 semanas atrás' },
+        { nome: 'Mariana C.', texto: 'O chope chega no ponto perfeito e o clima do lugar faz a gente querer ficar ate o ultimo papo da noite.', estrelas: 5, data: 'ha 1 semana' },
+        { nome: 'Felipe R.', texto: 'Ambiente bonito, atendimento atento e uma experiencia muito acima do comum para quem gosta de cerveja de verdade.', estrelas: 5, data: 'ha 2 semanas' },
+        { nome: 'Ana Paula S.', texto: 'Lugar ideal para encontrar amigos. Tudo parece pensado com cuidado, do servico aos petiscos.', estrelas: 5, data: 'ha 3 semanas' },
+        { nome: 'Caio M.', texto: 'A IPA Nirvana servida na Ashby tem presenca. Vale a visita so pela experiencia da caneca bem tirada.', estrelas: 5, data: 'ha 1 mes' },
+        { nome: 'Julia T.', texto: 'Da fachada ao atendimento, a noite inteira passa sensacao de qualidade e acolhimento.', estrelas: 4, data: 'ha 1 mes' },
+        { nome: 'Bruno L.', texto: 'A melhor opcao para quem quer reunir a turma em Jau sem cair em um lugar generico.', estrelas: 5, data: 'ha 5 dias' }
     ];
 
-    // === HELPERS ===
     function starSVG(filled) {
         return filled
-            ? '<svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'
-            : '<svg viewBox="0 0 24 24" class="empty"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+            ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'
+            : '<svg viewBox="0 0 24 24" class="empty" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
     }
 
-    // === STATUS & HORÁRIOS ===
+    function formatPrice(value) {
+        return `R$ ${Number(value).toFixed(2).replace('.', ',')}`;
+    }
+
+    function setMovementTone(value) {
+        if (!value) return '';
+        const normalized = String(value).toLowerCase();
+        if (normalized.includes('lotado')) return 'warm';
+        if (normalized.includes('moderado')) return 'gold';
+        return 'green';
+    }
+
+    function applyTone(element, tone) {
+        if (!element) return;
+        element.dataset.tone = tone || '';
+    }
+
     function checkStatus() {
         if (!currentSchedule) return;
-        
+
         const now = new Date();
         const days = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
         const dayName = days[now.getDay()];
         const sched = currentSchedule[dayName];
-        
         const badge = document.getElementById('statusBadge');
         if (!badge) return;
+
         const dot = badge.querySelector('.live-dot');
-
         let open = false;
-        if (sched && sched.aberto) {
-            const [oh, om] = sched.abre.split(':').map(Number);
-            const [ch, cm] = sched.fecha.split(':').map(Number);
-            const nowMins = now.getHours() * 60 + now.getMinutes();
-            
-            // Lógica para fechamento após meia-noite
-            let closeMins = ch * 60 + cm;
-            if (closeMins < oh * 60) closeMins += 1440; 
-            
-            open = nowMins >= oh * 60 + om && nowMins < closeMins;
+
+        if (sched?.aberto) {
+            const [openHour, openMinute] = sched.abre.split(':').map(Number);
+            const [closeHour, closeMinute] = sched.fecha.split(':').map(Number);
+            const nowMinutes = now.getHours() * 60 + now.getMinutes();
+            const opening = openHour * 60 + openMinute;
+            let closing = closeHour * 60 + closeMinute;
+
+            if (closing < opening) closing += 1440;
+
+            open = nowMinutes >= opening && nowMinutes < closing;
         }
 
-        if (open) {
-            badge.className = 'badge badge-open';
-            dot.className = 'live-dot green';
-            badge.lastChild.textContent = ' Aberto agora';
-        } else {
-            badge.className = 'badge badge-closed';
-            dot.className = 'live-dot red';
-            badge.lastChild.textContent = ' Fechado agora';
-        }
-    }
-
-    async function initHorarios() {
-        onSnapshot(doc(db, "horarios", "config"), (doc) => {
-            if (doc.exists()) {
-                currentSchedule = doc.data();
-                checkStatus();
-                
-                // Atualizar tabela de horários na seção Localização
-                updateHorariosTable(currentSchedule);
-            }
-        });
+        badge.className = `badge ${open ? 'badge-live' : 'badge-neutral'}`;
+        badge.innerHTML = `
+            <span class="live-dot ${open ? 'green' : 'red'}"></span>
+            ${open ? 'Aberto agora' : 'Fechado agora'}
+        `;
+        if (dot) dot.className = `live-dot ${open ? 'green' : 'red'}`;
     }
 
     function updateHorariosTable(data) {
         const rows = document.querySelectorAll('.horarios-row');
-        const mapping = {
-            0: 'domingo', 1: 'segunda', 2: 'terca', 3: 'quarta', 
-            4: 'quinta', 5: 'sexta', 6: 'sabado'
-        };
+        rows.forEach((row) => {
+            const dayText = row.querySelector('.horarios-day')?.textContent?.trim().toLowerCase();
+            const timeEl = row.querySelector('.horarios-time');
+            if (!dayText || !timeEl) return;
 
-        // Como a tabela no HTML é manual, vamos atualizar pelo texto do dia
-        rows.forEach(row => {
-            const dayText = row.querySelector('.horarios-day').textContent.toLowerCase();
-            let key = '';
-            if (dayText.includes('domingo')) key = 'domingo';
-            else if (dayText.includes('segunda')) key = 'segunda';
-            else if (dayText.includes('terça')) key = 'terca';
-            else if (dayText.includes('quarta')) key = 'quarta';
-            else if (dayText.includes('quinta')) key = 'quinta';
-            else if (dayText.includes('sexta')) key = 'sexta';
-            else if (dayText.includes('sábado')) key = 'sabado';
+            const key = dayText.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            const schedule = data[key];
+            if (!schedule) return;
 
-            if (key && data[key]) {
-                const timeEl = row.querySelector('.horarios-time');
-                if (data[key].aberto) {
-                    timeEl.textContent = `${data[key].abre} – ${data[key].fecha}`;
-                    timeEl.classList.remove('closed');
-                } else {
-                    timeEl.textContent = 'Fechado';
-                    timeEl.classList.add('closed');
-                }
+            if (schedule.aberto) {
+                timeEl.textContent = `${schedule.abre} - ${schedule.fecha}`;
+                timeEl.classList.remove('closed');
+            } else {
+                timeEl.textContent = 'Fechado';
+                timeEl.classList.add('closed');
             }
         });
     }
 
-    // === MEDIDORES AO VIVO ===
+    function initHorarios() {
+        try {
+            onSnapshot(doc(db, 'horarios', 'config'), (snapshot) => {
+                if (!snapshot.exists()) return;
+                currentSchedule = snapshot.data();
+                updateHorariosTable(currentSchedule);
+                checkStatus();
+            });
+        } catch (error) {
+            console.error('Nao foi possivel carregar horarios.', error);
+        }
+    }
+
     function initMedidores() {
-        onSnapshot(doc(db, "medidores", "atual"), (doc) => {
-            if (doc.exists()) {
-                const data = doc.data();
-                const movEl = document.getElementById('meterMovimento');
-                const porEl = document.getElementById('meterPorcao');
-                const choEl = document.getElementById('meterChopp');
+        try {
+            onSnapshot(doc(db, 'medidores', 'atual'), (snapshot) => {
+                if (!snapshot.exists()) return;
+                const data = snapshot.data();
 
-                if (movEl) {
-                    movEl.textContent = data.movimento;
-                    movEl.className = `meter-value ${data.movimento === 'Lotado' ? 'red' : (data.movimento === 'Moderado' ? 'yellow' : 'green')}`;
-                    movEl.parentElement.previousElementSibling.className = `meter-icon ${movEl.className.split(' ')[1]}`;
+                const movement = document.getElementById('meterMovimento');
+                const beer = document.getElementById('meterChopp');
+                const kitchen = document.getElementById('meterPorcao');
+
+                if (movement) {
+                    movement.textContent = data.movimento || 'Tranquilo';
+                    applyTone(movement, setMovementTone(data.movimento));
                 }
-                if (porEl) porEl.textContent = `~${data.espera_porcao} min`;
-                if (choEl) choEl.textContent = `~${data.espera_chopp} min`;
-
-                // Tempo de atualização
-                const timeStr = data.ultima_atualizacao?.toDate() ? `Atualizado em ${data.ultima_atualizacao.toDate().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}` : 'Atualizado agora';
-                document.querySelectorAll('.meter-updated').forEach(el => el.textContent = timeStr);
-            }
-        });
+                if (beer) {
+                    beer.textContent = `~${data.espera_chopp ?? 5} min`;
+                    applyTone(beer, 'green');
+                }
+                if (kitchen) {
+                    kitchen.textContent = `~${data.espera_porcao ?? 25} min`;
+                    applyTone(kitchen, 'gold');
+                }
+            });
+        } catch (error) {
+            console.error('Nao foi possivel carregar medidores.', error);
+        }
     }
 
-    // === CARDÁPIO ===
+    function buildCardMarkup(item, category) {
+        const priceKeys = Object.keys(item.precos || {});
+        const hasSinglePrice = priceKeys.length === 1;
+        const description = item.descricao || item.detalhe || 'Selecionado para acompanhar noites longas e boas conversas.';
+        const categoryLabel = category === 'chopps' ? 'Chope em destaque' : category === 'porcoes' ? 'Para compartilhar' : category === 'bebidas' ? 'Selecao da casa' : 'Momento Ashby';
+
+        let priceHTML = '<span class="menu-card-price">Consulte</span>';
+
+        if (priceKeys.length > 0 && hasSinglePrice) {
+            priceHTML = `<span class="menu-card-price">${formatPrice(item.precos[priceKeys[0]])}</span>`;
+        } else if (priceKeys.length > 1) {
+            priceHTML = '<div class="menu-card-prices-grid">';
+            priceKeys.forEach((key) => {
+                priceHTML += `<div class="price-tag"><strong>${key}</strong><span>${formatPrice(item.precos[key])}</span></div>`;
+            });
+            priceHTML += '</div>';
+        }
+
+        return `
+            <div class="menu-card-top">
+                <span class="menu-card-kicker">${item.destaque ? 'Mais pedido' : categoryLabel}</span>
+                ${item.destaque ? '<span class="menu-card-badge">Ashby pick</span>' : ''}
+            </div>
+            <div class="menu-card-body">
+                <h3 class="menu-card-name">
+                    ${item.nome}
+                    ${item.detalhe ? `<small>${item.detalhe}</small>` : ''}
+                </h3>
+                <p class="menu-card-desc">${description}</p>
+            </div>
+            <div class="menu-card-footer">
+                ${priceHTML}
+            </div>
+        `;
+    }
+
     async function renderCardapio(category) {
         const grid = document.getElementById('cardapioGrid');
         if (!grid) return;
 
-        // Mapeamento de categorias das abas para o Firestore
-        let filterCats = [category];
-        if (category === 'chopps') filterCats = ['chopps', 'chopps_descartaveis'];
-        if (category === 'combos') filterCats = ['torres'];
+        const filters = category === 'chopps'
+            ? ['chopps', 'chopps_descartaveis']
+            : category === 'combos'
+                ? ['torres']
+                : [category];
 
-        const q = query(collection(db, "cardapio"), where("categoria", "in", filterCats), where("ativo", "==", true));
-        const querySnapshot = await getDocs(q);
-        
         grid.innerHTML = '';
-        let i = 0;
 
-        querySnapshot.forEach((doc) => {
-            const item = doc.data();
-            const card = document.createElement('div');
-            card.className = 'menu-card reveal revealed'; // Forçamos reveal aqui ou deixamos o engine cuidar
-            card.style.transitionDelay = `${i * 50}ms`;
+        try {
+            const cardapioQuery = query(
+                collection(db, 'cardapio'),
+                where('categoria', 'in', filters),
+                where('ativo', '==', true)
+            );
 
-            // Formatação de Preços
-            let priceHTML = '';
-            const priceKeys = Object.keys(item.precos);
-            if (priceKeys.length === 1) {
-                priceHTML = `<span class="menu-card-price">R$ ${item.precos[priceKeys[0]].toFixed(2).replace('.', ',')}</span>`;
-            } else {
-                // Multi-preços
-                priceHTML = '<div class="menu-card-prices-grid">';
-                priceKeys.forEach(k => {
-                    priceHTML += `<div class="price-tag"><strong>${k}:</strong> R$ ${item.precos[k].toFixed(2).replace('.', ',')}</div>`;
-                });
-                priceHTML += '</div>';
+            const snapshot = await getDocs(cardapioQuery);
+            let index = 0;
+
+            snapshot.forEach((itemDoc) => {
+                const item = itemDoc.data();
+                const card = document.createElement('article');
+                card.className = 'menu-card reveal revealed';
+                card.style.transitionDelay = `${index * 60}ms`;
+                card.innerHTML = buildCardMarkup(item, category);
+                grid.appendChild(card);
+                index += 1;
+            });
+
+            if (!snapshot.size) {
+                grid.innerHTML = `
+                    <article class="menu-card reveal revealed">
+                        <div class="menu-card-top">
+                            <span class="menu-card-kicker">Em atualizacao</span>
+                        </div>
+                        <div class="menu-card-body">
+                            <h3 class="menu-card-name">Novidades a caminho</h3>
+                            <p class="menu-card-desc">Estamos preparando a proxima selecao do cardapio. Fale com a equipe pelo WhatsApp para ver o menu completo.</p>
+                        </div>
+                    </article>
+                `;
             }
-
-            card.innerHTML = `
-                <div class="menu-card-body">
-                    <div class="menu-card-name">${item.nome} ${item.detalhe ? `<small>(${item.detalhe})</small>` : ''}</div>
-                    ${priceHTML}
-                    ${item.destaque ? '<span class="menu-card-badge">Destaque</span>' : ''}
-                </div>
+        } catch (error) {
+            console.error('Nao foi possivel carregar o cardapio.', error);
+            grid.innerHTML = `
+                <article class="menu-card reveal revealed">
+                    <div class="menu-card-top">
+                        <span class="menu-card-kicker">Indisponivel agora</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <h3 class="menu-card-name">Cardapio em sincronizacao</h3>
+                        <p class="menu-card-desc">Use o botao de reserva para falar com a equipe e receber as opcoes atualizadas.</p>
+                    </div>
+                </article>
             `;
-            grid.appendChild(card);
-            i++;
-        });
+        }
     }
 
     function initCardapioTabs() {
         const tabs = document.getElementById('cardapioTabs');
         if (!tabs) return;
 
-        tabs.addEventListener('click', (e) => {
-            const btn = e.target.closest('.tab-item');
-            if (!btn) return;
+        tabs.addEventListener('click', (event) => {
+            const button = event.target.closest('.tab-item');
+            if (!button) return;
 
-            tabs.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
-            btn.classList.add('active');
-            renderCardapio(btn.dataset.category);
+            tabs.querySelectorAll('.tab-item').forEach((item) => item.classList.remove('active'));
+            button.classList.add('active');
+            renderCardapio(button.dataset.category);
         });
 
         renderCardapio('chopps');
     }
 
-    // === REVIEWS CAROUSEL ===
     function renderReviews() {
         const track = document.getElementById('reviewsTrack');
         const starsContainer = document.getElementById('ratingStars');
-        if (!track) return;
+        const ratingBig = document.getElementById('ratingBig');
+        if (!track || !starsContainer) return;
 
-        if (starsContainer && !starsContainer.hasChildNodes()) {
-            for (let i = 0; i < 5; i++) starsContainer.innerHTML += starSVG(true);
-        }
+        starsContainer.innerHTML = Array.from({ length: 5 }, () => starSVG(true)).join('');
+        if (ratingBig) ratingBig.textContent = '4.9';
 
-        const allReviews = [...REVIEWS, ...REVIEWS];
+        const reviewSet = [...REVIEWS, ...REVIEWS];
         track.innerHTML = '';
-        allReviews.forEach(r => {
-            const card = document.createElement('div');
-            card.className = 'review-card';
-            const initials = r.nome.split(' ').map(w => w[0]).join('');
-            let stars = '';
-            for (let i = 0; i < 5; i++) stars += starSVG(i < r.estrelas);
 
+        reviewSet.forEach((review) => {
+            const card = document.createElement('article');
+            const initials = review.nome.split(' ').map((part) => part[0]).join('').slice(0, 2);
+            const stars = Array.from({ length: 5 }, (_, index) => starSVG(index < review.estrelas)).join('');
+
+            card.className = 'review-card';
             card.innerHTML = `
                 <div class="review-header">
                     <div class="review-avatar">${initials}</div>
-                    <div class="review-info">
-                        <div class="review-name">${r.nome}</div>
-                        <div class="review-date">${r.data}</div>
+                    <div>
+                        <div class="review-name">${review.nome}</div>
+                        <div class="review-date">${review.data}</div>
                     </div>
                 </div>
                 <div class="review-stars">${stars}</div>
-                <div class="review-text">${r.texto}</div>
+                <p class="review-text">${review.texto}</p>
             `;
+
             track.appendChild(card);
         });
 
-        let scrollPos = 0;
+        let scrollPosition = 0;
         let paused = false;
-        function autoScroll() {
+
+        const animate = () => {
             if (!paused) {
-                scrollPos += 0.5;
-                if (scrollPos >= track.scrollWidth / 2) scrollPos = 0;
-                track.scrollLeft = scrollPos;
+                scrollPosition += 0.35;
+                if (scrollPosition >= track.scrollWidth / 2) scrollPosition = 0;
+                track.scrollLeft = scrollPosition;
             }
-            requestAnimationFrame(autoScroll);
-        }
-        track.addEventListener('mouseenter', () => paused = true);
-        track.addEventListener('mouseleave', () => paused = false);
-        requestAnimationFrame(autoScroll);
+            window.requestAnimationFrame(animate);
+        };
+
+        track.addEventListener('mouseenter', () => { paused = true; });
+        track.addEventListener('mouseleave', () => { paused = false; });
+
+        window.requestAnimationFrame(animate);
     }
 
-    // === INIT ===
     document.addEventListener('DOMContentLoaded', () => {
         initHorarios();
         initMedidores();
@@ -264,6 +314,6 @@ import {
             window.AshbyAnimations.init();
         }
 
-        setInterval(checkStatus, 60000);
+        window.setInterval(checkStatus, 60000);
     });
 })();

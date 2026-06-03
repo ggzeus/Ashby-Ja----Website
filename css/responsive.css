@@ -1,72 +1,268 @@
-/* ============================================
-   ASHBY EXPRESS JAÚ — Responsive Styles
-   ============================================ */
-
-@media (max-width: 1024px) {
-    .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--space-xl); }
-    .localizacao-grid { grid-template-columns: 1fr; gap: var(--space-xl); }
-    .loc-map { height: 300px; }
-}
-
-@media (max-width: 768px) {
+@media (max-width: 1200px) {
     :root {
-        --container-padding: 16px;
-        --space-section: clamp(60px, 8vw, 100px);
+        --container-padding: 24px;
     }
 
-    /* Navbar */
-    .nav-links { display: none; }
-    .nav-hamburger { display: flex; }
-    .nav-cta .btn { display: none; }
+    .hero-layout,
+    .experience-layout,
+    .location-layout,
+    .reviews-header,
+    .footer-layout {
+        grid-template-columns: 1fr;
+    }
 
-    /* Hero */
-    .hero-title { font-size: clamp(2rem, 8vw, 3.2rem); }
-    .hero-subtitle { font-size: var(--fs-base); }
-    .hero-actions { flex-direction: column; width: 100%; }
-    .hero-actions .btn { width: 100%; }
+    .hero-proof,
+    .featured-grid,
+    .cardapio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 
-    /* Meters */
-    .meters-grid { grid-template-columns: 1fr; gap: var(--space-md); }
-    .meter-card { display: flex; align-items: center; gap: var(--space-md); text-align: left; padding: var(--space-lg); }
-    .meter-icon { margin: 0; width: 48px; height: 48px; }
-    .meter-info { flex: 1; }
-    .meter-label { margin-bottom: 2px; }
-    .meter-value { font-size: var(--fs-xl); margin-bottom: 2px; }
+    .hero-visual {
+        min-height: 640px;
+    }
 
-    /* Cardápio */
-    .cardapio-grid { grid-template-columns: 1fr 1fr; }
-    .tabs { justify-content: flex-start; }
+    .hero-aurora,
+    .hero-rings {
+        width: 34rem;
+        height: 34rem;
+    }
 
-    /* Reviews */
-    .avaliacoes-summary { flex-direction: column; text-align: center; gap: var(--space-lg); }
-    .rating-info { text-align: center; }
-    .rating-stars-big { justify-content: center; }
-    .review-card { min-width: 280px; }
+    .featured-beers {
+        padding-top: 108px;
+    }
 
-    /* Timeline */
-    .timeline::before { left: 20px; }
-    .timeline-line { left: 20px; }
-    .timeline-dot { left: 20px; }
+    .hero-floating-card-rating {
+        left: 6%;
+    }
+
+    .hero-floating-card-award {
+        right: 8%;
+    }
+}
+
+@media (max-width: 900px) {
+    :root {
+        --section-padding: 92px;
+    }
+
+    .nav-links,
+    .nav-cta {
+        display: none;
+    }
+
+    .nav-hamburger {
+        display: inline-flex;
+    }
+
+    .hero {
+        min-height: auto;
+        padding-bottom: 80px;
+    }
+
+    .hero-layout,
+    .hero-proof,
+    .featured-grid,
+    .cardapio-grid,
+    .proof-live-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-title {
+        max-width: 10ch;
+        font-size: clamp(3.5rem, 12vw, 5rem);
+    }
+
+    .hero-visual {
+        min-height: 520px;
+    }
+
+    .hero-ambient,
+    .hero-dust-field {
+        display: none;
+    }
+
+    .hero-aurora,
+    .hero-rings {
+        width: 28rem;
+        height: 28rem;
+    }
+
+    .hero-mug-stage {
+        width: 360px;
+        height: 500px;
+    }
+
+    .hero-mug-video {
+        width: 600px;
+    }
+
+    .hero-floating-card {
+        max-width: 200px;
+    }
+
+    .featured-beers {
+        padding-top: 96px;
+        padding-bottom: 104px;
+    }
+
+    .timeline::before,
+    .timeline-line,
+    .timeline-dot {
+        left: 20px;
+    }
+
     .timeline-item,
-    .timeline-item:nth-child(even) { flex-direction: column; padding-left: 52px; }
+    .timeline-item:nth-of-type(even) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding-left: 56px;
+    }
+
     .timeline-content,
-    .timeline-item:nth-child(even) .timeline-content { max-width: 100%; text-align: left; }
+    .timeline-item:nth-of-type(even) .timeline-content {
+        width: 100%;
+        text-align: left;
+    }
 
-    /* Footer */
-    .footer-grid { grid-template-columns: 1fr; }
-    .footer-bottom { flex-direction: column; gap: var(--space-sm); text-align: center; }
+    .reviews-track {
+        padding-inline: 24px;
+    }
 
-    /* Whatsapp */
-    .whatsapp-float { width: 54px; height: 54px; bottom: 20px; right: 20px; }
-    .whatsapp-tooltip { display: none; }
+    .map-shell,
+    .experience-photo-frame {
+        height: 460px;
+    }
+
+    .loc-actions,
+    .final-cta-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .loc-actions .btn,
+    .final-cta-actions .btn {
+        width: 100%;
+    }
 }
 
-@media (max-width: 480px) {
-    .cardapio-grid { grid-template-columns: 1fr; }
-    .loc-actions { flex-direction: column; }
-    .loc-actions .btn { width: 100%; }
-}
+@media (max-width: 640px) {
+    :root {
+        --container-padding: 18px;
+        --section-padding: 76px;
+    }
 
-@media (min-width: 1400px) {
-    :root { --container-max: 1320px; }
+    .hero {
+        padding-top: 104px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn,
+    .menu-shell,
+    .tabs {
+        width: 100%;
+    }
+
+    .hero-visual {
+        min-height: 420px;
+    }
+
+    .hero-aurora,
+    .hero-rings {
+        width: 22rem;
+        height: 22rem;
+    }
+
+    .hero-mug-stage {
+        width: 300px;
+        height: 410px;
+    }
+
+    .hero-mug-video {
+        width: 500px;
+    }
+
+    .hero-floating-card {
+        display: none;
+    }
+
+    .hero-product-shadow,
+    .hero-stage-reflection,
+    .hero-foam-bloom {
+        opacity: 0.7;
+    }
+
+    .featured-beers {
+        padding-top: 88px;
+        padding-bottom: 88px;
+    }
+
+    .hero-scroll {
+        bottom: 20px;
+        padding: 14px 18px 16px;
+    }
+
+    .featured-return {
+        width: 62px;
+        height: 62px;
+    }
+
+    .proof-card,
+    .feature-card,
+    .experience-card,
+    .menu-card,
+    .location-card,
+    .review-card,
+    .final-cta-panel {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .section-header {
+        margin-bottom: 42px;
+    }
+
+    .timeline-item {
+        margin-bottom: 24px;
+        padding-left: 48px;
+    }
+
+    .timeline-dot {
+        top: 28px;
+        width: 16px;
+        height: 16px;
+    }
+
+    .timeline-content {
+        padding: 24px 22px;
+        border-radius: 24px;
+    }
+
+    .reviews-summary {
+        padding: 20px;
+    }
+
+    .review-card {
+        min-width: 290px;
+    }
+
+    .footer-links,
+    .footer-meta {
+        gap: 12px;
+    }
+
+    .whatsapp-float {
+        width: 56px;
+        height: 56px;
+        right: 18px;
+        bottom: 18px;
+    }
+
+    .whatsapp-tooltip {
+        display: none;
+    }
 }

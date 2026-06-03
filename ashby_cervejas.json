@@ -1,0 +1,177 @@
+{
+  "fonte": "HTML enviado da página https://www.ashby.com.br/tipo/cervejas/",
+  "total": 13,
+  "cervejas": [
+    {
+      "id": "produto-454-pilsen-puro-malte",
+      "slug": "pilsen-puro-malte",
+      "nome": "ASHBY Pilsen Puro Malte",
+      "url": "https://www.ashby.com.br/produto/pilsen-puro-malte/",
+      "descricao": "Com 100% malte de cevada, lúpulos aromáticos e água, esse é um sabor na medida.",
+      "ibu": 12,
+      "teor_alcoolico": "4,6%",
+      "teor_alcoolico_num": 4.6,
+      "copos": [
+        "Pilsner",
+        "Pokal"
+      ],
+      "imagem": "https://www.ashby.com.br/wp-content/uploads/2019/11/ashby-puro-malte-lata.png",
+      "background": "https://www.ashby.com.br/wp-content/uploads/2019/11/ashby-puro-malte-lata-harmonizacao.jpg"
+    },
+    {
+      "id": "produto-554-ashby-weiss",
+      "slug": "ashby-weiss",
+      "nome": "ASHBY Weiss",
+      "url": "https://www.ashby.com.br/produto/ashby-weiss/",
+      "descricao": "Com espuma cremosa e duradoura, aroma frutado com notas de cravo e banana, é a cerveja de trigo que já conquistou a América.",
+      "ibu": 15,
+      "teor_alcoolico": "6,7%",
+      "teor_alcoolico_num": 6.7,
+      "copos": [
+        "Weizen"
+      ],
+      "imagem": "https://www.ashby.com.br/wp-content/uploads/2019/11/wweeiiss-sseelloo.png",
+      "background": "https://www.ashby.com.br/wp-content/uploads/2019/11/weiss-padrao.jpg"
+    },
+    {
+      "id": "produto-244-pilsen",
+      "slug": "pilsen",
+      "nome": "ASHBY Pilsen",
+      "url": "https://www.ashby.com.br/produto/pilsen/",
+      "descricao": "Fomos buscar os tradicionais segredos da República Tcheca para criar uma cerveja leve e refrescante, com sabor maltado suave e amargor leve.",
+      "ibu": 12,
+      "teor_alcoolico": "4,8%",
+      "teor_alcoolico_num": 4.8,
+      "copos": [
+        "Pilsner",
+        "Pokal"
+      ],
+      "imagem": "https://www.ashby.com.br/wp-content/uploads/2019/10/pielsen.png",
+      "background": "https://www.ashby.com.br/wp-content/uploads/2019/10/background-pielsen.jpg"
+    },
+    {
+      "id": "produto-443-pale-ale",
+      "slug": "pale-ale",
+      "nome": "ASHBY Pale Ale",
+      "url": "https://www.ashby.com.br/produto/pale-ale/",
+      "descricao": "A 1ª Pale Ale do Brasil apresenta aroma maltado, leve amargor e teor alcoólico moderado, o que a torna muito versátil.",
+      "ibu": 18,
+      "teor_alcoolico": "5,1%",
+      "teor_alcoolico_num": 5.1,
+      "copos": [
+        "Snifter"
+      ],
+      "imagem": "https://www.ashby.com.br/wp-content/uploads/2019/11/ashby-pale-ale.png",
+      "background": "https://www.ashby.com.br/wp-content/uploads/2019/11/ashby-pale-ale-padrao.jpg"
+    },
+    {
+      "id": "produto-343-hops",
+      "slug": "hops",
+      "nome": "ASHBY Hops",
+      "url": "https://www.ashby.com.br/produto/hops/",
+      "descricao": "American Pilsen que recebe a adição de lúpulos por meio do processo de dry hopping, o que confere sabor e aroma surpreendentemente cítricos lupulados.",
+      "ibu": 26,
+      "teor_alcoolico": "4,8%",
+      "teor_alcoolico_num": 4.8,
+      "copos": [
+        "Pilsner",
+        "Pokal"
+      ],
+      "imagem": "https://www.ashby.com.br/wp-content/uploads/2019/11/hops-garrafa-0.png",
+      "background": "https://www.ashby.com.br/wp-content/uploads/2019/11/hops-padrao-1.jpg"
+    },
+    {
+      "id": "produto-638-hops-escura",
+      "slug": "hops-escura",
+      "nome": "ASHBY Hops Escura",
+      "url": "https://www.ashby.com.br/produto/hops-escura/",
+      "descricao": "Extremamente aromática, essa cerveja passa pelo processo de dry hopping, que adiciona lúpulo cascade e transfere uma sensação torrada cítrica.",
+      "ibu": 27,
+      "teor_alcoolico": "4,8%",
+      "teor_alcoolico_num": 4.8,
+      "copos": [
+        "Pilsner",
+        "Pokal"
+      ],
+      "imagem": "https://www.ashby.com.br/wp-content/uploads/2019/11/hops-escura.png",
+      "background": "https://www.ashby.com.br/wp-content/uploads/2019/11/hops-padrao-2.jpg"
+    },
+    {
+      "id": "produto-572-porter",
+      "slug": "porter",
+      "nome": "ASHBY Porter",
+      "url": "https://www.ashby.com.br/produto/porter/",
+      "descricao": "Segue fielmente suas raízes britânicas, sendo feita com maltes torrados que transferem a cor escura e o malte Pilsen que traz dulçor, além de traços suaves de chocolate.",
+      "ibu": 30,
+      "teor_alcoolico": "4,8%",
+      "teor_alcoolico_num": 4.8,
+      "copos": [
+        "Mug",
+        "Pint"
+      ],
+      "imagem": "https://www.ashby.com.br/wp-content/uploads/2019/11/ashby-porter.png",
+      "background": "https://www.ashby.com.br/wp-content/uploads/2019/11/ashby-porter-background.jpg"
+    },
+    {
+      "id": "produto-415-ipa-nirvana",
+      "slug": "ipa-nirvana",
+      "nome": "ASHBY IPA Nirvana",
+      "url": "https://www.ashby.com.br/produto/ipa-nirvana/",
+      "descricao": "Lupulada e encorpada, a Nirvana é uma IPA de respeito e inesquecível, com 4 tipos de lúpulos que dão o aroma e sabor para quem gosta de amargor.",
+      "ibu": 55,
+      "teor_alcoolico": "5,5%",
+      "teor_alcoolico_num": 5.5,
+      "copos": [
+        "Pint"
+      ],
+      "imagem": "https://www.ashby.com.br/wp-content/uploads/2019/11/ipa-nirvana-garrafa.png",
+      "background": "https://www.ashby.com.br/wp-content/uploads/2019/11/ipa-nirvana-padrao.jpg"
+    },
+    {
+      "id": "produto-378-american-pale-ale",
+      "slug": "american-pale-ale",
+      "nome": "ASHBY American Pale Ale",
+      "url": "https://www.ashby.com.br/produto/american-pale-ale/",
+      "descricao": "Feita com lúpulos cítricos e florais, essa delícia é refrescante e com amargor médio.",
+      "ibu": 40,
+      "teor_alcoolico": "5,4%",
+      "teor_alcoolico_num": 5.4,
+      "copos": [
+        "Pint",
+        "Mug"
+      ],
+      "imagem": "https://www.ashby.com.br/wp-content/uploads/2019/11/american-pale-ale.png",
+      "background": "https://www.ashby.com.br/wp-content/uploads/2019/11/american-pale-padrao.jpg"
+    },
+    {
+      "id": "produto-401-british-strong-ale",
+      "slug": "british-strong-ale",
+      "nome": "ASHBY British Strong Ale",
+      "url": "https://www.ashby.com.br/produto/british-strong-ale/",
+      "descricao": "Essa legítima puro malte carrega a mais pura tradição das Ales inglesas, com 4 tipos de malte e lúpulos aromáticos, que oferecem sabores de amêndoas e frutas amarelas.",
+      "ibu": 45,
+      "teor_alcoolico": "5,8%",
+      "teor_alcoolico_num": 5.8,
+      "copos": [
+        "Mug"
+      ],
+      "imagem": "https://www.ashby.com.br/wp-content/uploads/2019/11/british-strong-ale-garrafa.png",
+      "background": "https://www.ashby.com.br/wp-content/uploads/2019/11/british-ale-padrao.jpg"
+    },
+    {
+      "id": "produto-3676-ashby-ale",
+      "slug": "ashby-ale",
+      "nome": "ASHBY Ale",
+      "url": "https://www.ashby.com.br/produto/pale-ale/ashby-ale/",
+      "descricao": "Feita com lúpulos cítricos e florais, essa delícia é refrescante e com amargor médio.",
+      "ibu": 22,
+      "teor_alcoolico": "5,8%",
+      "teor_alcoolico_num": 5.8,
+      "copos": [
+        "Mug"
+      ],
+      "imagem": "https://www.ashby.com.br/wp-content/uploads/2019/11/ale-garrafa.png",
+      "background": "https://www.ashby.com.br/wp-content/uploads/2019/11/ale-padrao.jpg"
+    }
+  ]
+}
